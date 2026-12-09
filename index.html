@@ -379,12 +379,12 @@ chrissy:'Till Eulenspiegel hätte seine helle Freude an Dir. Zeig, was Du kannst
 lisab:'Ein bisschen Zauberstaub, ein bisschen Tempo, und der erste Platz ist Dein.'
 };
 var SAYS=['Pakete werden gepackt','Frostbeulen werden behandelt','Es wird sich warm angezogen','Die Rentiere werden gefüttert','Plätzchen werden probiert (nur zur Qualitätskontrolle)','Der Schlitten bekommt frisches Wachs','Lichterketten werden entknotet','Der Glühwein wird probegekostet','Die Wunschzettel werden sortiert','Der Schnee wird frisch gepudert'];
-function saying(){return SAYS[Math.floor(Date.now()/6000)%SAYS.length]}
+function saying(){return SAYS[Math.floor(Date.now()/3000)%SAYS.length]}
 function viewLoading(){
   var p=PL[S.me];
   return h('div',{class:'card center'},
     h('h2',{class:'glow',style:'font-size:1.4rem'},'Gleich geht’s los'),
-    h('p',{class:'sub'},'Du bist angemeldet, '+p.name+'. Die Rollen und Rätsel werden vorbereitet.'),
+    h('p',{class:'sub'},'Du bist angemeldet, ',h('b',{style:'font-size:1.25rem;font-weight:800;color:var(--text,#fff)'},p.name),'.'),
     countBox(),
     h('div',{class:'loadbar','aria-hidden':'true'},h('i',{})),
     h('p',{id:'lsay',class:'sub',style:'margin:14px 0 0;min-height:1.6em;font-style:italic'},saying()+' …'),
