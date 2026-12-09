@@ -113,9 +113,9 @@ tr.dup td{color:var(--muted);text-decoration:line-through}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.confetti,.snow{display:none}.btn,.meter>i{transition:none}}
 </style>
-
 </head>
 <body>
+
 <div class="snow" aria-hidden="true" id="snow"></div>
 <div id="app" class="wrap"><p class="sub">Lade …</p></div>
 
@@ -363,6 +363,23 @@ function countParts(ms){
 function countBox(){
   return h('div',{class:'count',id:'count',role:'timer','aria-label':'Zeit bis zum Start'},countParts(START-Date.now()).map(function(c){return h('div',{},h('b',{},pad(c[0])),h('span',{},c[1]))}));
 }
+var LINK='https://koalawineiu.github.io/Weihnachten/';
+var INV={
+joel:'Möge Dein Zimtbart glänzen und Dein Glühwein nie kalt werden.',
+janina:'Ein Rätsel ohne Dich ist wie Lebkuchen ohne Gewürz. Los, hol Dir die Krone!',
+bartek:'Auch der Weihnachtsmann braucht Helfer, und Du hast ja gleich elf davon.',
+svenja:'Spitz die Ohren und putz die Stiefel: Der Schnee wartet nicht auf Dich.',
+lisaw:'Flocke für Flocke zum Sieg. Aber bitte nicht schmelzen!',
+aura:'Bremer Stadtmusikanten hin oder her: Heute zählt Dein Rätselgeist.',
+charly:'Spitz den Bleistift und den Tannenbart: Heute wird gerätselt, bis die Kerzen knistern.',
+kim:'Wer so gute Fragen stellt wie Du, braucht keinen Wunschzettel.',
+jana:'Du kennst jeden Trick, aber diesmal brauchst Du das ganze Team. Viel Spaß dabei!',
+anne:'Mit Glitzer im Herzen und Plätzchen in der Tasche löst sich jedes Rätsel.',
+chrissy:'Till Eulenspiegel hätte seine helle Freude an Dir. Zeig, was Du kannst!',
+lisab:'Ein bisschen Zauberstaub, ein bisschen Tempo, und der erste Platz ist Dein.'
+};
+var SAYS=['Pakete werden gepackt','Frostbeulen werden behandelt','Es wird sich warm angezogen','Die Rentiere werden gefüttert','Plätzchen werden probiert (nur zur Qualitätskontrolle)','Der Schlitten bekommt frisches Wachs','Lichterketten werden entknotet','Der Glühwein wird probegekostet','Die Wunschzettel werden sortiert','Der Schnee wird frisch gepudert'];
+function saying(){return SAYS[Math.floor(Date.now()/6000)%SAYS.length]}
 function viewLoading(){
   var p=PL[S.me];
   return h('div',{class:'card center'},
@@ -370,6 +387,7 @@ function viewLoading(){
     h('p',{class:'sub'},'Du bist angemeldet, '+p.name+'. Die Rollen und Rätsel werden vorbereitet.'),
     countBox(),
     h('div',{class:'loadbar','aria-hidden':'true'},h('i',{})),
+    h('p',{id:'lsay',class:'sub',style:'margin:14px 0 0;min-height:1.6em;font-style:italic'},saying()+' …'),
     h('p',{style:'margin:20px 0 0'},'Das Spiel startet automatisch am ',h('b',{},fmtDate(START)),'. Lass diese Seite einfach offen.'));
 }
 function viewRole(){
@@ -580,7 +598,7 @@ function viewAdmin(){
   var pw=S.pws&&S.pws.pw?S.pws.pw:S.pws;
   var rows=P.map(function(p){
     var pass=pw&&pw[p.id];
-    var msg='Hallo '+p.name+', Dein Passwort für die Weihnachtsschnitzeljagd lautet: '+(pass||'?')+'. Das Spiel startet am '+fmtDate(START)+'. Wähle dort Deinen Namen und gib das Passwort ein.';
+    var msg='Hallo '+p.name+', Dein Passwort für die Weihnachtsschnitzeljagd lautet: '+(pass||'?')+'. Das Spiel startet am '+fmtDate(START)+' unter '+LINK+' . Wähle dort Deinen Namen und gib das Passwort ein. '+(INV[p.id]||'');
     var b=h('button',{type:'button',class:'btn ghost',disabled:!pass,onclick:function(){copyText(msg,b,'Nachricht kopieren')}},'Nachricht kopieren');
     return h('tr',{},h('td',{},p.name),h('td',{},LOC[p.loc]),h('td',{style:'font-weight:700;letter-spacing:3px'},pass||'–'),h('td',{},b));
   });
@@ -647,6 +665,7 @@ function render(){
     S.tick=setInterval(function(){
       if(!isGated()){S.tab='rolle';render();return}
       var c=document.getElementById('count');if(c)c.replaceWith(countBox());
+      var ls=document.getElementById('lsay');if(ls)ls.textContent=saying()+' …';
     },1000);
   }else{
     if(!S.me)S.tab='start';
