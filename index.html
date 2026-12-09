@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Weihnachtsschnitzeljagd</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Campusschnitzeljagd (dunkel, Neon-Akzent, Karten). Weihnachtlich durch Schnee, Rot/Grün/Gold. */
+:root{--bg:#0a0a0a;--surface:#161616;--surface2:#1f1f1f;--line:rgba(255,255,255,.16);--fg:#fff;--muted:#a8a8a8;--ph:#6b6b6b;--accent:#00ff00;--bad:#ff5a5a;--warn:#ffcf4d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.55;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto;min-width:0;position:relative;z-index:1}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);text-transform:uppercase;letter-spacing:2px;text-align:center}
+h2{font-size:1.1rem;text-transform:uppercase;letter-spacing:1px}
+h3{font-size:1rem}
+.glow{text-shadow:0 0 18px var(--accent),0 0 36px var(--accent)}
+.sub{color:var(--muted);text-align:center;margin:6px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,28px);margin-top:20px;min-width:0}
+.card>h2{margin-bottom:4px}
+.card>.lead{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600}
+.help{font-size:.82rem;color:var(--muted);margin:0}
+input[type=text],textarea{width:100%;padding:12px;font:inherit;color:var(--fg);background:var(--surface2);border:2px solid var(--line);border-radius:10px;min-width:0}
+::placeholder{color:var(--ph);opacity:1}
+textarea{resize:vertical;min-height:84px;font-size:.9rem}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border:none;border-radius:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:var(--accent);color:#000;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 60%,transparent);transition:transform .2s;text-decoration:none;text-align:center}
+.btn:hover{transform:scale(1.03)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--surface2);color:var(--fg);box-shadow:none;border:1px solid var(--line);padding:10px 16px;font-size:.85rem}
+.btn:focus-visible,.opt:focus-visible,.pbtn:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tab{flex:1 1 120px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px;font-size:.85rem}
+.tab[aria-current=page]{color:#000;background:var(--accent);border-color:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 50%,transparent)}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:.9rem}
+.who b{color:var(--fg)}
+.group{margin-top:18px}
+.group h3{color:var(--accent);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface2);color:var(--fg);text-align:left;min-width:0}
+.pbtn:hover{border-color:var(--accent)}
+.pbtn b{font-size:1.05rem}
+.pbtn small{color:var(--muted);font-size:.78rem}
+.pbtn.done small{color:var(--accent)}
+.rolename{font-size:clamp(1.25rem,4.5vw,1.7rem);font-weight:700;color:var(--accent);margin:6px 0 12px}
+.rolebody{font-size:1.05rem;margin:0;overflow-wrap:anywhere}
+.tip{margin-top:16px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--surface2);border-radius:4px;font-size:.92rem}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--accent);color:var(--accent);font-size:.75rem;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.timer{font-size:2.4rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin:4px 0}
+.helper{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.helper h3{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.helper h3 small{color:var(--muted);font-weight:400}
+.q{margin:0;font-weight:600;overflow-wrap:anywhere}
+.rule{margin-top:16px;padding:12px 14px;border:2px solid var(--accent);border-radius:12px;overflow-wrap:anywhere}
+.opts{display:grid;gap:12px;margin-top:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;font-size:1.05rem;color:var(--fg);background:var(--surface2);border:2px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.opt b{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--bg);color:var(--accent)}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface2))}
+.fb{margin-top:16px;padding:12px;border-radius:10px;text-align:center;font-weight:700;border:2px solid;color:var(--bad);border-color:var(--bad)}
+.final{font-size:3.2rem;font-weight:700;color:var(--accent);margin:8px 0;font-variant-numeric:tabular-nums}
+.notice{border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:10px 14px;margin-top:16px;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px}
+td.num{font-variant-numeric:tabular-nums}
+tr.win td{color:var(--warn);font-weight:700}
+tr.me td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+tr.open td{color:var(--muted)}
+.tblwrap{overflow-x:auto;margin-top:14px}
+.meter{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:8px 0 4px}
+.meter>i{display:block;height:100%;background:var(--accent);box-shadow:0 0 12px var(--accent);transition:width .5s}
+a{color:var(--accent)}
+.toprow{display:flex;justify-content:flex-end;margin-bottom:8px}
+.adminbtn{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.adminbtn[aria-expanded=true]{color:#000;background:var(--warn);border-color:var(--warn)}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto 6px;max-width:460px}
+.count div{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 4px}
+.count b{display:block;font-size:clamp(1.6rem,8vw,2.4rem);color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.count span{font-size:.7rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.loadbar{height:6px;background:#333;border-radius:10px;overflow:hidden;margin:22px auto 0;max-width:460px}
+.loadbar i{display:block;height:100%;width:35%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:slide 1.8s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){.loadbar i{animation:none;width:100%}}
+.adm{border-color:var(--warn)}
+.adm .row .btn.ghost.warn{border-color:var(--warn);color:var(--warn)}
+.cells{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.cell{width:clamp(22px,7vw,34px);height:clamp(30px,9vw,42px);display:grid;place-items:center;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700;font-size:1.1rem;color:var(--fg)}
+.cell.fill{border-color:var(--accent)}
+.cell.hint{color:var(--warn);border-color:var(--warn)}
+.ending{margin-top:20px;padding:16px;border:2px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--surface2))}
+.ending h3{font-size:1.25rem;margin-top:4px}
+.phase{margin:14px 0 0;font-weight:700;color:var(--accent);min-height:1.6em}
+.pbtn:disabled{opacity:.5;cursor:not-allowed}
+.pbtn:disabled:hover{border-color:var(--line)}
+.linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:.8rem;padding:6px}
+.code{width:100%;margin-top:10px;font-size:.8rem;min-height:72px;word-break:break-all}
+.box{border:2px solid var(--accent);border-radius:12px;padding:18px;text-align:left;margin-top:22px}
+.steps{margin:6px 0 0;padding-left:20px;font-size:.92rem;color:var(--muted)}
+.steps li{margin-bottom:4px}
+tr.bad td{color:var(--bad)}
+tr.dup td{color:var(--muted);text-decoration:line-through}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55;animation:drift linear infinite}
+@keyframes drift{to{transform:translate3d(30px,105vh,0)}}
+.confetti{position:fixed;top:-40px;pointer-events:none;animation:fall 3s ease-in forwards;z-index:5}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.confetti,.snow{display:none}.btn,.meter>i{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="snow" aria-hidden="true" id="snow"></div>
+<div id="app" class="wrap"><p class="sub">Lade …</p></div>
+
+<script>
+(function(){
+'use strict';
+var LOC={HAN:'Hannover',HB:'Bremen',KS:'Kassel',BS:'Braunschweig'};
+var ORDER=['HAN','HB','KS','BS'];
+var P=[
+{id:'joel',name:'Joel',loc:'HAN',titel:'Meister Zimtbart, Chef der Weihnachtsbäckerei',text:['Du bist Meister Zimtbart, Chef der größten Weihnachtsbäckerei der Welt.','Du wohnst in Wernigerode.','Jeden Morgen um vier Uhr schiebst Du 16 Backbleche in den Ofen.','Dein Lieblingswort ist „Lebkuchen“.','Die Kinder nennen Dich Meister Mehl, weil Dein Bart immer weiß bestäubt ist.','Jeden Keks probierst Du dreimal, damit er auch wirklich perfekt ist.','Wenn jemand fragt, ob noch ein Plätzchen übrig ist, lächelst Du nur geheimnisvoll.']},
+{id:'janina',name:'Janina',loc:'HAN',titel:'Glöckchen-Meisterin Gerda, Schlittenwartin',text:['Du bist Glöckchen-Meisterin Gerda und kümmerst Dich um den Schlitten des Weihnachtsmanns.','Du wohnst in Köln.','Am Schlitten hängen genau 8 Silberglöckchen, die Du jeden Abend polierst.','Dein Lieblingswort ist „Tannen“.','Du kennst jede Kurve am Nachthimmel auswendig.','Wenn es schneit, summst Du leise Weihnachtslieder.','Dein größter Stolz: Noch nie ist beim Start eine Glocke verstummt.']},
+{id:'bartek',name:'Bartek',loc:'HAN',titel:'Wunschzettel-Wichtel Willi',text:['Du bist Wunschzettel-Wichtel Willi und sortierst die Briefe an den Weihnachtsmann.','Du wohnst in Erfurt.','Jeden Tag landen 14 neue Wunschzettel auf Deinem Schreibtisch.','Dein Lieblingswort ist „Plätzchen“.','Jeden Brief liest Du zweimal, einmal mit Brille und einmal ohne.','Rechtschreibfehler stören Dich nicht, solange der Wunsch von Herzen kommt.','Abends trinkst Du Tee mit Honig.']},
+{id:'svenja',name:'Svenja',loc:'HAN',titel:'Kakaoköchin Karla',text:['Du bist Kakaoköchin Karla und hältst die Werkstatt des Weihnachtsmanns bei Laune.','Du wohnst in Bethlehem.','Jeden Nachmittag kochst Du 10 Tassen heißen Kakao.','Dein Lieblingswort ist „Advents“, und Du hängst es gern an andere Wörter.','Auf jede Tasse setzt Du einen Berg Sahne mit einer Prise Zimt.','Die Wichtel stehen schon vor dem Läuten der Glocke Schlange.','Dein Geheimrezept verrätst Du nur, wenn jemand ganz höflich fragt.']},
+{id:'lisaw',name:'Lisa W.',loc:'HAN',titel:'Schneefee Flocke',text:['Du bist Schneefee Flocke und sorgst dafür, dass es zur richtigen Zeit schneit.','Du wohnst in Himmelpfort.','Auf dem Kerzenhügel lässt Du jeden Abend 13 Kerzen leuchten.','Dein Lieblingswort ist „Schnee“.','Du tanzt gern mit den ersten Flocken des Winters.','Dein Mantel glitzert, sobald die Sonne aufgeht.','Wer Dich sucht, folgt einfach den kleinen Fußspuren im Schnee.']},
+{id:'aura',name:'Aura',loc:'HB',titel:'Lebkuchen-Lotte, Marktstandbetreiberin',text:['Du bist Lebkuchen-Lotte und betreibst den schönsten Stand auf dem Weihnachtsmarkt.','Du wohnst in Lübeck.','Jeden Morgen füllst Du Deinen Korb mit 12 Lebkuchenherzen.','Dein Lieblingswort ist „Stern“.','Auf jedes Herz schreibst Du mit Zuckerguss einen kleinen Gruß.','Wer etwas kauft, bekommt immer ein Lächeln dazu.','Dein Stand riecht schon von Weitem nach Mandeln und Nelken.']},
+{id:'charly',name:'Charly',loc:'HB',titel:'Förster Fichtenbart',text:['Du bist Förster Fichtenbart und suchst die schönsten Weihnachtsbäume des Waldes aus.','Du wohnst in Nürnberg.','In Deinem Wald stehen 18 junge Tannen, die Du jedes Jahr zählst.','Dein Lieblingswort ist „Kranz“.','Aus den Zweigen bindest Du jeden Dezember Türkränze.','Du erkennst jeden Baum am Duft.','Im Winter trägst Du eine Mütze, deren Bommel größer ist als Dein Kopf.']},
+{id:'kim',name:'Kim',loc:'HB',titel:'Rentierpfleger Rainer',text:['Du bist Rentierpfleger Rainer und kümmerst Dich um die Zugtiere des Weihnachtsmanns.','Du wohnst in Stuttgart.','Jeden Morgen fütterst Du 9 Rentiere mit Moos und Möhren.','Dein Lieblingswort ist „Mann“.','Du weißt genau, welches Rentier wann Hunger hat.','Abends erzählst Du den Tieren eine Gutenachtgeschichte.','Für den großen Flug wärmst Du das Geschirr am Kamin vor.']},
+{id:'jana',name:'Jana',loc:'KS',titel:'Adventskalender-Anni',text:['Du bist Adventskalender-Anni und bastelst die Türchen für die Kalender der Kinder.','Du wohnst in Aachen.','Dein Adventskalender hat 24 Türchen, und hinter jedem versteckst Du eine Überraschung.','Dein Lieblingswort ist „Baum“.','Das größte Türchen ist das letzte.','Beim Basteln klebt Dir der Glitzerkleber an allen Fingern.','Vor dem 1. Dezember wirst Du jedes Jahr ein bisschen nervös.']},
+{id:'anne',name:'Anne',loc:'KS',titel:'Zuckerstangen-Zauberin Zora',text:['Du bist Zuckerstangen-Zauberin Zora und verzauberst jede Zuckerstange mit Pfefferminz.','Du wohnst in Dresden.','In Deiner Zauberkiste liegen genau 7 Zuckerstangen.','Dein Lieblingswort ist „Haus“.','Am liebsten hängst Du sie an den Christbaum der Wichtel.','Wenn eine Stange bricht, naschst Du die Hälfte heimlich selbst.','Dein Zauberstab ist aus Lakritz.']},
+{id:'chrissy',name:'Chrissy',loc:'BS',titel:'Kugel-Künstlerin Klara',text:['Du bist Kugel-Künstlerin Klara und bemalst die Christbaumkugeln für den ganzen Winter.','Du wohnst in Rovaniemi.','In Deinem Regal stehen 11 Christbaumkugeln, jede ein Unikat.','Dein Lieblingswort ist „Kerze“.','Glitzer ist Deine Lieblingsfarbe.','Wenn die Sonne untergeht, schimmern Deine Kugeln wie kleine Planeten.','Du pinselst so ruhig, dass Dich nicht einmal eine Schneeflocke stört.']},
+{id:'lisab',name:'Lisa B.',loc:'BS',titel:'Lebkuchen-Architektin Sonja',text:['Du bist Sonja, die Lebkuchen-Architektin, und baust jedes Jahr ein ganzes Dorf aus Teig.','Du wohnst in Oberndorf.','Auf dem Dach Deines Dorfes funkeln 5 goldene Sterne.','Dein Lieblingswort ist „Zimt“.','Deine Häuser halten sogar einen Schneesturm aus.','Beim Bauen naschst Du leise von den Mauern.','Der Kleber ist natürlich Zuckerguss.']}
+];
+var PL={};P.forEach(function(p){PL[p.id]=p});
+
+/* ---------- Rätsel: je Person eines, zwei Helfer:innen aus zwei anderen Standorten ---------- */
+var Q_WO='Wo wohnt Deine Figur?',Q_WORT='Was ist das Lieblingswort Deiner Figur?';
+var PZ={
+joel:{typ:'Zahlenschloss',titel:'Die verschlossene Wunschkammer',story:'Die Wunschkammer des Weihnachtsmanns hat ein Zahlenschloss. Den Code kennst Du nicht, aber zwei Kolleg:innen kennen je eine Zahl davon.',helfer:[['janina','Wie viele Silberglöckchen hängen am Schlitten Deiner Figur?'],['chrissy','Wie viele Christbaumkugeln stehen im Regal Deiner Figur?']],regel:'Multipliziere beide Zahlen miteinander.',ans:'88',ph:'Ergebnis als Zahl'},
+janina:{typ:'Zahlenschloss',titel:'Die Schatztruhe im Keller',story:'Im Keller der Weihnachtswerkstatt steht eine Schatztruhe mit vierstelligem Zahlenschloss. Die Ziffern liegen bei zwei Kolleg:innen.',helfer:[['bartek','Wie viele neue Wunschzettel landen jeden Tag auf dem Schreibtisch Deiner Figur?'],['jana','Wie viele Türchen hat der Adventskalender Deiner Figur?']],regel:'Schreibe beide Zahlen hintereinander: zuerst die Zahl von Bartek, dann die Zahl von Jana.',ans:'1424',ph:'Vierstelliger Code'},
+lisaw:{typ:'Zahlenschloss',titel:'Das Geschenkelager',story:'Das Geschenkelager des Weihnachtsmanns öffnet sich nur mit einem Code. Er ist das Ergebnis einer Rechnung aus den Zahlen von zwei Kolleg:innen.',helfer:[['joel','Wie viele Backbleche schiebt Deine Figur jeden Morgen in den Ofen?'],['lisab','Wie viele goldene Sterne funkeln auf dem Dach des Dorfes Deiner Figur?']],regel:'Addiere beide Zahlen und verdopple dann das Ergebnis.',ans:'42',ph:'Ergebnis als Zahl'},
+bartek:{typ:'Zahlenschloss',titel:'Der Schlüsselkasten der Werkstatt',story:'Der Schlüsselkasten in der Werkstatt ist mit einem Zahlencode gesichert. Der Code ergibt sich aus einer Rechnung mit den Zahlen von zwei Kolleg:innen.',helfer:[['svenja','Wie viele Tassen heißen Kakao kocht Deine Figur jeden Nachmittag?'],['aura','Wie viele Lebkuchenherzen füllt Deine Figur jeden Morgen in den Korb?']],regel:'Multipliziere beide Zahlen miteinander und ziehe vom Ergebnis 1 ab.',ans:'119',ph:'Ergebnis als Zahl'},
+anne:{typ:'Worträtsel',titel:'Das Baum-Rätsel',story:'In der Stube steht er schon, grün und nadelig und noch ohne Schmuck. Wie er heißt, steckt in den Rollen von zwei Kolleg:innen.',helfer:[['jana',Q_WORT],['janina',Q_WORT]],regel:'Setze beide Wörter zu einem einzigen Weihnachtswort zusammen: zuerst das Wort von Janina, dann das Wort von Jana.',ans:'TANNENBAUM',ph:'Lösungswort'},
+svenja:{typ:'Worträtsel',titel:'Das Schneefeld-Rätsel',story:'Mitten im Garten steht etwas aus Schnee, mit Karotte als Nase. Wie es heißt, verraten Dir zwei Kolleg:innen mit je einer Hälfte des Wortes.',helfer:[['lisaw',Q_WORT],['kim',Q_WORT]],regel:'Setze beide Wörter zu einem einzigen Weihnachtswort zusammen: zuerst das Wort von Lisa W., dann das Wort von Kim.',ans:'SCHNEEMANN',ph:'Lösungswort'},
+jana:{typ:'Worträtsel',titel:'Das Zuckerguss-Rätsel',story:'Auf dem Küchentisch liegt ein Zettel: „Aus zwei Wörtern wird ein süßes Zuhause.“ Die Wörter stecken in den Rollen von zwei Kolleg:innen.',helfer:[['anne',Q_WORT],['joel',Q_WORT]],regel:'Setze beide Wörter zu einem einzigen Weihnachtswort zusammen: zuerst das Wort von Joel, dann das Wort von Anne.',ans:'LEBKUCHENHAUS',ph:'Lösungswort'},
+aura:{typ:'Worträtsel',titel:'Das Kranz-Rätsel',story:'An der Tür der Wichtelstube hängt ein Zettel: „Vier Kerzen, vier Sonntage: Nenne mir das Ding.“ Die zwei Hälften des Lösungsworts liegen bei zwei Kolleg:innen.',helfer:[['charly',Q_WORT],['svenja',Q_WORT]],regel:'Setze beide Wörter zu einem einzigen Weihnachtswort zusammen: zuerst das Wort von Svenja, dann das Wort von Charly.',ans:'ADVENTSKRANZ',ph:'Lösungswort'},
+lisab:{typ:'Weihnachtsquiz',titel:'Die verwehten Postkarten',story:'Zwei Weihnachtskarten sind im Schnee gelandet, und auf beiden ist der Absender verwischt. Nur die Wohnorte der beiden Figuren führen Dich zur richtigen Karte.',helfer:[['chrissy',Q_WO],['bartek',Q_WO]],regel:'Welche Karte nennt die Wohnorte beider Figuren?',opts:['Rovaniemi und Erfurt','Rovaniemi und Wernigerode','Köln und Erfurt','Aachen und Bethlehem']},
+charly:{typ:'Weihnachtsquiz',titel:'Der Wegweiser im Wald',story:'Am Waldrand steht ein Wegweiser, dessen Schilder abgefallen sind. Zwei Schilder gehören zu den Wohnorten von zwei Figuren, die Du kennenlernen musst.',helfer:[['kim',Q_WO],['lisaw',Q_WO]],regel:'Welches Schilderpaar nennt die Wohnorte beider Figuren?',opts:['Stuttgart und Himmelpfort','Stuttgart und Köln','Wernigerode und Himmelpfort','Aachen und Bethlehem']},
+kim:{typ:'Weihnachtsquiz',titel:'Die Reise des Weihnachtsbriefs',story:'Ein Weihnachtsbrief ist quer durchs Land unterwegs, und der Poststempel verrät zwei Stationen. Welche das sind, wissen nur die Figuren, die dort wohnen.',helfer:[['aura',Q_WO],['anne',Q_WO]],regel:'Welche Stationen hat der Brief besucht?',opts:['Lübeck und Dresden','Lübeck und Aachen','Köln und Dresden','Wernigerode und Bethlehem']},
+chrissy:{typ:'Weihnachtsquiz',titel:'Die Wunschpost aus dem Norden',story:'Der Weihnachtsmann hat zwei Briefe bekommen, aber die Absenderorte sind unleserlich. Du sollst herausfinden, woher die beiden Figuren schreiben.',helfer:[['lisab',Q_WO],['charly',Q_WO]],regel:'Welches Orte-Paar gehört zu den beiden Figuren?',opts:['Oberndorf und Nürnberg','Oberndorf und Bethlehem','Aachen und Nürnberg','Köln und Wernigerode']}
+};
+/* Schritt 2: Frage an einen Standort (nicht an eine Person). Quellen: de.wikipedia.org (Eilenriede, Kohlfahrt/Grünkohlessen, Documenta, Till Eulenspiegel) */
+var SQ={
+HAN:{ort:'Hannover',q:'Wie heißt der große Stadtwald mitten in Hannover?',ans:'EILENRIEDE'},
+HB:{ort:'Bremen',q:'Wie heißt die winterliche Ausflugstradition in und um Bremen, bei der man zu einem Landgasthof wandert und danach Grünkohl mit Pinkel isst?',ans:'KOHLFAHRT'},
+KS:{ort:'Kassel',q:'Wie heißt die weltbekannte Ausstellung für zeitgenössische Kunst, die alle fünf Jahre in Kassel stattfindet?',ans:'DOCUMENTA'},
+BS:{ort:'Braunschweig',q:'Wie heißt der berühmte Schalk, dem in Braunschweig auf dem Alten Markt ein Brunnen gewidmet ist?',ans:'EULENSPIEGEL'}
+};
+/* Welchen Standort welche Person fragen muss (immer ein anderer Standort als der eigene) */
+var SQT={aura:'HAN',jana:'HAN',chrissy:'HAN',joel:'HB',janina:'HB',anne:'HB',bartek:'KS',svenja:'KS',lisab:'KS',lisaw:'BS',kim:'BS',charly:'BS'};
+/* Persönliches Ende je Platz */
+var ENDS=[
+['Weihnachtsmann / Weihnachtsfrau','Ho ho ho! Schneller als der Schlitten bei Rückenwind. Der rote Mantel gehört Dir.'],
+['Christkind','Du bist so schnell, dass die Engel Dir noch hinterherwinken. Der goldene Platz am Himmel ist für Dich reserviert.'],
+['Rentier-Pilot:in','Du führst das Gespann an. Wer Dir folgt, kommt sicher durch jeden Schneesturm.'],
+['Chef-Wichtel','Die Werkstatt läuft nur, weil Du den Überblick behältst. Die Wichtel salutieren.'],
+['Lebkuchenmeister:in','Stabil gebaut, schön verziert und rechtzeitig fertig. So bleibt jedes Lebkuchenhaus stehen.'],
+['Plätzchen-Profi','Du hast das Rezept im Blut und das Blech im Griff. Der Duft zieht schon durchs ganze Haus.'],
+['Punsch-Profi','Warm, würzig und genau richtig dosiert. Dein Auftritt ist ein Genuss.'],
+['Kerzenzauberer:in','Du bringst Licht in jeden Winkel des Campus. Wo Du auftauchst, wird es gemütlich.'],
+['Schneeflocke','Einzigartig und genau zur rechten Zeit gelandet. Kein Wirbel gleicht Deinem.'],
+['Türchenöffner:in','Hinter jedem Türchen steckt eine Überraschung, und Du hast sie alle gefunden.'],
+['Zuckerstangen-Naschkatze','Süß, ausdauernd und mit Spaß dabei. Die Zuckerstange hast Du Dir redlich verdient.'],
+['Stern auf der Baumspitze','Zuletzt kommt der Stern nach oben, und erst mit Dir ist der Baum komplett. Frohe Weihnachten!']
+];
+/* Schritt 2, Frage 2: Eigenschaft einer Person am Standort (Person wird nicht genannt, Antwort ist der Figurenname) */
+var FIGS={joel:'Zimtbart',janina:'Gerda',bartek:'Willi',svenja:'Karla',lisaw:'Flocke',aura:'Lotte',charly:'Fichtenbart',kim:'Rainer',jana:'Anni',anne:'Zora',chrissy:'Klara',lisab:'Sonja'};
+var TRAIT={
+joel:'Wer von Euch probiert jeden Keks dreimal, damit er auch wirklich perfekt ist?',
+janina:'Wer von Euch poliert jeden Abend die Silberglöckchen am Schlitten?',
+bartek:'Wer von Euch liest jeden Brief zweimal, einmal mit Brille und einmal ohne?',
+svenja:'Wer von Euch kocht jeden Nachmittag heißen Kakao für die Wichtel?',
+lisaw:'Wer von Euch tanzt gern mit den ersten Flocken des Winters?',
+aura:'Wer von Euch schreibt mit Zuckerguss kleine Grüße auf Lebkuchenherzen?',
+charly:'Wer von Euch erkennt jeden Baum am Duft?',
+kim:'Wer von Euch kann am besten Rentiere pflegen?',
+jana:'Wer von Euch versteckt hinter jedem Türchen eines Adventskalenders eine Überraschung?',
+anne:'Wer von Euch verzaubert Zuckerstangen mit Pfefferminz?',
+chrissy:'Wer von Euch bemalt Christbaumkugeln, die abends wie kleine Planeten schimmern?',
+lisab:'Wer von Euch baut jedes Jahr ein ganzes Dorf aus Teig?'
+};
+/* Wen die Frage 2 meint (am Standort aus SQT, ohne die Helfer:innen des Spielers) */
+var SQP={aura:'janina',jana:'bartek',chrissy:'lisaw',joel:'kim',janina:'aura',anne:'charly',bartek:'jana',svenja:'anne',lisab:'jana',lisaw:'chrissy',kim:'lisab',charly:'chrissy'};
+function figOk(pid,txt){return norm(txt).indexOf(norm(FIGS[pid]))>-1}
+/* Zwangspause nach Schritt 1: individueller Grund, drei Statusmeldungen (nach Fortschritt) und ein Schlusssatz */
+var WAIT={
+joel:{titel:'Der Nikolaus steckt fest',grund:'Der Nikolaus wollte Dir die nächsten Fragen stellen. Leider hat er sich im Schornstein verkeilt, weil er noch einen Lebkuchen in der Tasche hatte. Die Wichtel-Feuerwehr braucht zwei Stunden, um ihn herauszuziehen.',p:['Die Wichtel holen die Leiter.','Der Nikolaus ruckelt, es rieselt Ruß.','Fast frei, nur der Bart hängt noch fest.'],ende:'Der Nikolaus ist befreit, ein bisschen rußig, aber bereit für Deine Fragen.'},
+janina:{titel:'Das Rentier schläft',grund:'Ein müdes Rentier sollte Dir die nächsten Fragen stellen. Es hat sich aber im Stall hingelegt und schnarcht so laut, dass die Fragen wackeln. Zwei Stunden Heu kauen und Schnarchen gehören dazu.',p:['Es zählt Schneeflocken statt Schafe.','Das Schnarchen wird leiser.','Ein Ohr zuckt, es wird gleich wach.'],ende:'Das Rentier ist ausgeschlafen und scharrt schon mit den Hufen.'},
+bartek:{titel:'Der Wichtel friert',grund:'Dem Wichtel, der Dir die nächsten Fragen stellen soll, wurde kalt. Er muss sich erst zwei Stunden am Kamin wärmen, bevor er wieder klar denken kann.',p:['Die Zehen sind noch eisig.','Die Nase taut langsam auf.','Fast wieder Zimmertemperatur.'],ende:'Der Wichtel ist aufgetaut und kann endlich fragen.'},
+svenja:{titel:'Das Dorfmädchen sucht ein Outfit',grund:'Die Fragen wollte Dir das kleine Dorfmädchen stellen. Sie muss sich aber erst ein passendes Outfit finden: Mütze, Schal oder doch der rote Mantel? Das dauert zwei Stunden.',p:['Der Kleiderschrank ist schon halb leer.','Sie probiert Schal Nummer sieben.','Jetzt fehlt nur noch der Bommel.'],ende:'Das Dorfmädchen steht bereit, perfekt für den Winter angezogen.'},
+lisaw:{titel:'Der Engel bügelt seine Flügel',grund:'Ein Weihnachtsengel wollte Dir die Fragen stellen. Seine Flügel waren aber zerknittert, und ein Engel zeigt sich nur glatt gebügelt. Zwei Stunden Bügeln und Glitzern sind nötig.',p:['Das Bügeleisen heizt noch auf.','Der linke Flügel glänzt schon.','Jetzt noch eine Prise Glitzer.'],ende:'Der Engel schwebt herein, glatt, glänzend und startklar.'},
+aura:{titel:'Der Nussknacker beißt auf Granit',grund:'Der Nussknacker sollte Dir die Fragen stellen, hat aber eine Nuss erwischt, die sich nicht knacken lässt. Erst wenn sie offen ist, hat er wieder Zeit. Das dauert zwei Stunden.',p:['Knack. Nichts passiert.','Die Nuss hat eine kleine Delle.','Ein Riss, es ist fast geschafft.'],ende:'Die Nuss ist endlich offen, der Nussknacker hat wieder Zeit.'},
+charly:{titel:'Der Schneemann sucht seine Nase',grund:'Der Schneemann wollte Dir die nächsten Fragen stellen. Seine Karottennase ist aber verschwunden, und ohne Nase fragt er nicht. Zwei Stunden Suchen im Garten.',p:['Er sucht im Vorgarten.','Eine Spur: kleine Hasenpfoten.','Der Hase gibt die Möhre zurück.'],ende:'Die Nase sitzt wieder, und der Schneemann strahlt.'},
+kim:{titel:'Der Lebkuchenmann trocknet',grund:'Der Lebkuchenmann sollte Dir die Fragen stellen, ist aber in den Kakao gefallen. Er muss zwei Stunden auf dem Gitter trocknen, sonst wird er matschig.',p:['Er tropft noch.','Die Kruste wird wieder fest.','Der Zuckerguss glänzt neu.'],ende:'Der Lebkuchenmann ist knusprig und bereit.'},
+jana:{titel:'Der Weihnachtsmann sucht seine Brille',grund:'Der Weihnachtsmann wollte Dir die Fragen stellen, findet aber seine Brille nicht. Ohne Brille liest er jeden Zettel verkehrt herum. Zwei Stunden Suchen im roten Mantel.',p:['Nicht in der linken Tasche.','Auch nicht im Sack.','Moment, sie sitzt auf der Mütze.'],ende:'Die Brille ist gefunden, die Fragen sind wieder lesbar.'},
+anne:{titel:'Die Zuckerfee hat Schluckauf',grund:'Die Zuckerfee sollte Dir die Fragen stellen, hat aber Schluckauf bekommen. Bei jedem Hicks fällt eine Zuckerstange um. Zwei Stunden Luftanhalten und Wasser trinken.',p:['Hicks. Wieder eine Zuckerstange umgefallen.','Es wird seltener.','Fast weg, nur noch ein kleines Hicks.'],ende:'Der Schluckauf ist weg, die Zuckerfee kann wieder sprechen.'},
+chrissy:{titel:'Der Stern muss zurück nach oben',grund:'Der Stern von der Baumspitze sollte Dir die Fragen stellen, ist aber heruntergefallen. Zwei Wichtel tragen ihn zwei Stunden lang die Leiter wieder hinauf.',p:['Erste Sprosse geschafft.','Die Leiter wackelt, der Stern blinzelt.','Oben angekommen, er funkelt wieder.'],ende:'Der Stern strahlt wieder von oben und ruft Dir die Fragen zu.'},
+lisab:{titel:'Der Wichtelchor singt sich ein',grund:'Der Wichtelchor wollte Dir die Fragen im Kanon stellen. Der Bass ist aber heiser und muss erst zwei Stunden mit Honigtee gurgeln.',p:['Mi-mi-mi, noch ein Krächzen.','Der Alt macht schon mit.','Jetzt klingt es fast wie ein Chor.'],ende:'Der Chor ist eingesungen und stellt Dir seine Fragen.'}
+};
+
+/* ---------- Konfiguration ---------- */
+var GAME='wsj26';
+var PEN=20000;                              /* Zeitstrafe je Fehlversuch in ms */
+var WAIT_REAL=7200000,WAIT_TEST=60000;      /* Zwangspause: 2 Stunden, im Testmodus 1 Minute */
+var START=Date.UTC(2026,11,14,10,0,0);      /* Montag, 14.12.2026, 11:00 Uhr MEZ */
+var FORM_URL='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=_skZ9LD3h02-6OjfshkMqw8u6pU5JiJGg2PN7nJQa7lUOUtMSE41REE5SFVNNjVNOEQ4SzIyOVk3OS4u&rc8a11a0ab6b9471e83a0dec179ddafbf=CODE';                          /* Vorausgefüllter Forms-Link, am Ende steht =CODE */
+var DOMAIN='iu.org';
+var ADM_H='g0j99o41it';
+var ADM_BLOB='LmEhJCI5YXFpEBZhZ2ktNC0iJSZ3eWkeDXdvaSkmJzcuIGVvYQkDZXlhOD0iOykqaX13Cx1pa3cvIjgmImFxaRYBYWdpJiAxKml9dxAIaWt3ICMqNTk6aXFlHxBpZ2U+KiZpfXcbE2lrdykqJSZ3eWkRAHdvaSopOyZpcWUGFWlnZTYrOSI0JjppcWUWFWlnZTkqOCold3lpHxR3Pg==';
+var PWH={joel:'1347h8rti7u',janina:'zdk6lzjnqq',bartek:'171gz5ivchn',svenja:'ymukz2vshx',lisaw:'tqm0iq4yha',aura:'8el3dnfs21',charly:'14dejevkjkn',kim:'2eym123wpu5',jana:'t2vtjjz49t',anne:'1pxmd9xcbki',chrissy:'13ht86flo6g',lisab:'1y2bf82atiw'};
+/* Titel nach Spielzeit (ohne Zwangspause, inklusive Strafen), Grenzen in Minuten */
+var SPEED=[
+{max:20,t:'Rasendes Rentier',x:'Du bist so schnell, dass der Schlitten Dir hinterherhechelt. Selbst der Wind fragt nach Deiner Startnummer.'},
+{max:30,t:'Sausender Schlitten',x:'Bergab, Rückenwind, volle Fahrt. Du hast kaum Spuren im Schnee hinterlassen.'},
+{max:45,t:'Flitzender Wichtel',x:'Zack, zack, fertig. Die Werkstatt hätte gern mehr von Deinem Tempo.'},
+{max:60,t:'Zügiger Zimtstern',x:'Knusprig schnell und genau richtig gewürzt.'},
+{max:90,t:'Eilender Engel',x:'Du schwebst zügig durch den Advent, ohne dass ein Federchen verrutscht.'},
+{max:120,t:'Fleißiger Lebkuchenbäcker',x:'Gleichmäßig, gründlich und mit Zuckerguss. So wird ein Rätsel fertig.'},
+{max:180,t:'Gemütlicher Punschtrinker',x:'Du nimmst Dir Zeit für jeden Schluck Weihnachten. Das Ergebnis schmeckt trotzdem.'},
+{max:240,t:'Entspannter Kerzenanzünder',x:'Eine Kerze nach der anderen, ganz ohne Hektik. Es wird warm und hell.'},
+{max:360,t:'Gemächlicher Schneemann',x:'Du rollst Dein Ergebnis in aller Ruhe zusammen. Hauptsache, die Nase sitzt am Ende richtig.'},
+{max:720,t:'Winterschlafendes Murmeltier',x:'Zwischendurch ein Nickerchen, am Ende trotzdem angekommen. Gut so.'},
+{max:1440,t:'Trödelnde Tanne',x:'Du stehst fest da und nadelst gemütlich vor Dich hin. Ankommen wirst Du immer.'},
+{max:1e9,t:'Schmelzende Schneeflocke',x:'Bis Du angekommen bist, war schon fast Frühling. Aber Du hast es geschafft, und das zählt.'}
+];
+function speedFor(ms){var m=ms/60000;for(var i=0;i<SPEED.length;i++)if(m<=SPEED[i].max)return SPEED[i];return SPEED[SPEED.length-1]}
+function cyrb53(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+function letters(s){return String(s).toUpperCase().replace(/[^A-Z]/g,'')}
+function pwOk(id,pw){return cyrb53('sj26|'+id+'|'+letters(pw)).toString(36)===PWH[id]}
+function admOk(pw){return cyrb53('adm|'+letters(pw)).toString(36)===ADM_H}
+function admData(pw){try{var k=letters(pw),s=atob(ADM_BLOB),o='';for(var i=0;i<s.length;i++)o+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));return JSON.parse(o)}catch(e){return null}}
+
+/* ---------- Hilfsfunktionen ---------- */
+var app=document.getElementById('app');
+function h(tag,props){
+  var e=document.createElement(tag),p=props||{};
+  Object.keys(p).forEach(function(k){
+    var v=p[k];
+    if(k==='class')e.className=v;
+    else if(k==='value'||k==='readOnly'||k==='disabled')e[k]=v;
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else if(v===true)e.setAttribute(k,'');
+    else if(v!==false&&v!=null)e.setAttribute(k,v);
+  });
+  for(var i=2;i<arguments.length;i++){
+    [].concat(arguments[i]).forEach(function(c){
+      if(c==null||c===false)return;
+      e.append(c.nodeType?c:document.createTextNode(String(c)));
+    });
+  }
+  return e;
+}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pad(n){return (n<10?'0':'')+n}
+function fmtMs(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);if(m>=60)return Math.floor(m/60)+':'+pad(m%60)+':'+pad(s%60);return pad(m)+':'+pad(s%60)}
+function norm(s){return String(s).toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/[^A-Z0-9]/g,'')}
+function fmtDate(ts){try{return new Date(ts).toLocaleString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})+' Uhr'}catch(e){return new Date(ts).toString()}}
+function b64u(u8){var s='';for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+/* Ergebniscode: Nutzdaten plus Prüfsumme. Schützt vor versehentlichen und einfachen Änderungen, nicht vor gezielter Fälschung. */
+function sigOf(s){return cyrb53('sig|'+GAME+'|'+s).toString(36)}
+function makeCode(p){var s=JSON.stringify(p);return 'WS1.'+b64u(new TextEncoder().encode(s))+'.'+sigOf(s)}
+function readCode(c){
+  try{
+    var m=/^WS1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/.exec(String(c).trim());if(!m)return null;
+    var s=new TextDecoder().decode(unb64u(m[1])),p=JSON.parse(s);
+    return {p:p,ok:sigOf(s)===m[2]};
+  }catch(e){return null}
+}
+function formLink(code){return FORM_URL.replace(/([?&][^=&]+=)CODE(?=&|$)/,function(m,a){return a+encodeURIComponent(code)})}
+function copyText(text,btn,label){
+  var ok=function(){btn.textContent='Kopiert';setTimeout(function(){btn.textContent=label},1600)};
+  var fail=function(){S.copied=text;render()};
+  try{navigator.clipboard.writeText(text).then(ok,fail)}catch(e){fail()}
+}
+
+/* ---------- Zustand ---------- */
+var S={me:lsGet('wsj3-me'),pend:null,pwErr:false,tab:'rolle',test:!!lsGet('wsj3-test'),adm:null,admErr:false,admPw:'',pws:null,rows:null,copied:'',tick:null,fb:null,qsel:null,qopts:{},d2:{o:'',n:''},started:false,gated:false};
+if(!PL[S.me])S.me=null;
+if(!S.me)S.tab='start';
+function isGated(){return !S.test&&Date.now()<START}
+function waitMs(){return S.test?WAIT_TEST:WAIT_REAL}
+function rkey(id){return 'wsj3-run-'+id}
+function getRun(id){return lsGet(rkey(id))}
+function saveRun(id,patch){var n=Object.assign({},getRun(id)||{},patch);lsSet(rkey(id),n);return n}
+/* Spielzeit ohne Zwangspause: bis Schritt 1 gelöst ist, plus alles nach der Pause, plus Strafen */
+function activeMs(run){
+  var pen=(run.wrong||0)*PEN,now=Date.now();
+  if(run.ms!=null)return run.ms;
+  if(!run.s1)return now-run.startedAt+pen;
+  return (run.s1-run.startedAt)+Math.max(0,now-(run.s1+waitMs()))+pen;
+}
+function timerText(run){return fmtMs(activeMs(run))}
+
+/* ---------- Ansichten ---------- */
+function head(){
+  return h('header',{},h('h1',{class:'glow'},'Weihnachtsschnitzeljagd'),
+    h('p',{class:'sub'},'OnCampus DACH · Hannover · Bremen · Kassel · Braunschweig'));
+}
+function footer(){
+  return h('p',{class:'center',style:'margin-top:28px'},h('button',{type:'button',class:'linkbtn',onclick:function(){S.adm=S.adm?null:'login';S.admErr=false;render();window.scrollTo(0,0)}},S.adm?'Zurück zum Spiel':'Admin'));
+}
+function setTab(t){S.tab=t;S.fb=null;render();window.scrollTo(0,0)}
+function tabsBar(){
+  var defs=[['rolle','Meine Rolle'],['raetsel','Mein Rätsel']];
+  return h('div',{},
+    h('div',{class:'who'},h('span',{},'Du spielst als ',h('b',{},PL[S.me].name),' · '+LOC[PL[S.me].loc]),
+      h('button',{type:'button',class:'btn ghost',onclick:function(){S.me=null;lsSet('wsj3-me',null);S.tab='start';render()}},'Name wechseln')),
+    h('nav',{class:'tabs','aria-label':'Bereiche'},defs.map(function(d){
+      return h('button',{type:'button',class:'tab','aria-current':S.tab===d[0]?'page':false,onclick:function(){setTab(d[0])}},d[1]);
+    })));
+}
+function viewStart(){
+  var groups=ORDER.map(function(l){
+    return h('div',{class:'group'},h('h3',{},LOC[l]),
+      h('div',{class:'names'},P.filter(function(p){return p.loc===l}).map(function(p){
+        var r=getRun(p.id),fin=!!(r&&r.ms!=null);
+        return h('button',{type:'button',class:'pbtn'+(fin?' done':''),onclick:function(){S.pend=p.id;S.pwErr=false;render();window.scrollTo(0,0)}},
+          h('b',{},p.name),fin?h('small',{},'fertig'):null);
+      })));
+  });
+  return h('div',{class:'card'},h('h2',{},'Wer bist Du?'),
+    h('p',{class:'lead'},'Tippe auf Deinen Namen und gib das Passwort ein, das Du von Bartek bekommen hast. Du bekommst eine Weihnachtsrolle und ein Rätsel, das Du nur mit Hilfe von Kolleg:innen lösen kannst. Wer sein Rätsel am schnellsten löst, bekommt den schönsten Titel.'),
+    groups);
+}
+function viewPw(){
+  var p=PL[S.pend];
+  var inp=h('input',{type:'text',id:'pw',maxlength:'2','aria-label':'Passwort',autocomplete:'off',autocapitalize:'characters',placeholder:'2 Buchstaben',style:'max-width:200px;text-transform:uppercase;letter-spacing:6px;font-size:1.3rem;text-align:center'});
+  return h('div',{class:'card'},h('h2',{},'Hallo '+p.name+'!'),
+    h('p',{class:'lead'},'Gib Dein persönliches Passwort aus zwei Buchstaben ein.'),
+    h('form',{onsubmit:function(e){
+      e.preventDefault();
+      if(pwOk(p.id,inp.value)){S.me=p.id;S.pend=null;S.pwErr=false;lsSet('wsj3-me',p.id);S.tab='rolle';S.started=false;render();window.scrollTo(0,0)}
+      else{S.pwErr=true;render()}
+    }},inp,
+      S.pwErr?h('div',{class:'fb',role:'alert'},'Das Passwort stimmt nicht. Schau noch einmal in die Nachricht von Bartek.'):null,
+      h('div',{class:'row',style:'margin-top:16px'},h('button',{type:'submit',class:'btn'},'Weiter'),
+        h('button',{type:'button',class:'btn ghost',onclick:function(){S.pend=null;S.pwErr=false;render()}},'Zurück'))));
+}
+function countParts(ms){
+  var s=Math.max(0,Math.floor(ms/1000));
+  return [[Math.floor(s/86400),'Tage'],[Math.floor(s%86400/3600),'Std'],[Math.floor(s%3600/60),'Min'],[s%60,'Sek']];
+}
+function countBox(){
+  return h('div',{class:'count',id:'count',role:'timer','aria-label':'Zeit bis zum Start'},countParts(START-Date.now()).map(function(c){return h('div',{},h('b',{},pad(c[0])),h('span',{},c[1]))}));
+}
+function viewLoading(){
+  var p=PL[S.me];
+  return h('div',{class:'card center'},
+    h('h2',{class:'glow',style:'font-size:1.4rem'},'Gleich geht’s los'),
+    h('p',{class:'sub'},'Du bist angemeldet, '+p.name+'. Die Rollen und Rätsel werden vorbereitet.'),
+    countBox(),
+    h('div',{class:'loadbar','aria-hidden':'true'},h('i',{})),
+    h('p',{style:'margin:20px 0 0'},'Das Spiel startet automatisch am ',h('b',{},fmtDate(START)),'. Lass diese Seite einfach offen.'));
+}
+function viewRole(){
+  var p=PL[S.me];
+  return h('div',{class:'card'},h('h2',{},'Deine Rolle'),
+    h('p',{class:'lead'},'Diese Rolle kennst nur Du. Kolleg:innen aus anderen Standorten werden Dich um Hinweise bitten.'),
+    h('div',{class:'rolename'},p.titel),
+    h('p',{class:'rolebody'},p.text.join(' ')),
+    h('div',{class:'tip'},'Beantworte Fragen von Kolleg:innen nur mit dem, was in Deiner Rolle steht. Dein Rätsel kannst Du nicht allein lösen. Sobald andere ihr Rätsel gelöst haben, stellen sie Deinem Standort zwei Fragen: eine zu Eurem Ort und eine, wer von Euch etwas Bestimmtes kann („Wer von Euch …?“). Dann ist der Name Deiner Figur die Antwort, also der Name im Titel Deiner Rolle. Ihr könnt im Team gemeinsam antworten.'),
+    h('div',{class:'row',style:'margin-top:20px'},h('button',{type:'button',class:'btn',onclick:function(){setTab('raetsel')}},'Zu meinem Rätsel')));
+}
+function cellsBox(n,hint){
+  var wrap=h('div',{class:'cells','aria-hidden':'true'}),cs=[];
+  for(var i=0;i<n;i++){var c=h('span',{class:'cell'});cs.push(c);wrap.append(c)}
+  function set(v){
+    var t=norm(v);
+    cs.forEach(function(c,i){c.textContent=t[i]||'';c.classList.toggle('fill',!!t[i]);c.classList.remove('hint')});
+    if(hint&&!t[0]){cs[0].textContent=hint;cs[0].classList.add('hint')}
+  }
+  set('');
+  return {el:wrap,set:set};
+}
+function helperCard(hid,frage,mine){
+  var hp=PL[hid],same=hp.loc===mine.loc;
+  return h('div',{class:'helper'},
+    h('h3',{},hp.name,h('small',{},'Standort '+LOC[hp.loc]+(same?' (Dein Standort)':' (anderer Standort)'))),
+    h('p',{class:'lbl'},'Frage an '+hp.name),
+    h('p',{class:'q'},frage),
+    h('p',{class:'help'},'Schreib oder ruf '+hp.name+' an und stelle die Frage.'));
+}
+function startTick(){
+  S.tick=setInterval(function(){var t=document.getElementById('timer'),r=getRun(S.me);if(t&&r&&r.startedAt&&r.ms==null)t.textContent=timerText(r)},1000);
+}
+function viewWait(run){
+  var w=WAIT[S.me],total=waitMs(),end=run.s1+total;
+  function left(){return Math.max(0,end-Date.now())}
+  function pct(){return Math.min(100,Math.round((1-left()/total)*100))}
+  function phase(){var q=pct();return w.p[q<34?0:(q<67?1:2)]}
+  var tm=h('div',{class:'timer',id:'wait',role:'timer','aria-label':'Restliche Pause'},fmtMs(left()));
+  var bar=h('i',{style:'width:'+pct()+'%'});
+  var ph=h('p',{class:'phase',id:'phase'},phase());
+  var pc=h('span',{class:'help',id:'wpct'},pct()+' %');
+  S.tick=setInterval(function(){
+    if(left()<=0){clearInterval(S.tick);S.tick=null;render();window.scrollTo(0,0);return}
+    tm.textContent=fmtMs(left());bar.style.width=pct()+'%';ph.textContent=phase();pc.textContent=pct()+' %';
+  },1000);
+  return h('div',{class:'card center'},
+    h('div',{class:'row',style:'justify-content:center'},h('span',{class:'badge'},'Zwangspause')),
+    h('h2',{class:'glow',style:'margin-top:12px;font-size:1.3rem'},w.titel),
+    h('p',{style:'margin:14px 0 0'},w.grund),
+    h('p',{class:'help',style:'margin-top:18px'},'Es geht weiter in'),
+    tm,
+    h('div',{class:'meter',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(pct())},bar),
+    h('div',{class:'row',style:'justify-content:center;margin-top:6px'},pc),
+    ph,
+    h('div',{class:'tip',style:'text-align:left'},'Deine Spielzeit steht still, die Pause zählt nicht. Du kannst die Seite schließen und später zurückkommen. Schau in der Zwischenzeit doch, ob Kolleg:innen Hilfe bei ihren Rätseln brauchen.'));
+}
+function viewResult(run,pz,me){
+  var sp=speedFor(run.ms);
+  var code=makeCode({i:GAME,p:S.me,n:me.name,l:me.loc,t:run.ms,w:run.wrong||0,f:run.solvedAt||0,k:S.test?1:0});
+  var ta=h('textarea',{class:'code',readOnly:true,'aria-label':'Ergebniscode',onfocus:function(e){e.target.select()}});ta.value=code;
+  var cp=h('button',{type:'button',class:'btn ghost',onclick:function(){copyText(code,cp,'Code kopieren')}},'Code kopieren');
+  return h('div',{class:'card center'},
+    h('h2',{class:'glow',style:'font-size:1.5rem'},'Geschafft!'),
+    h('p',{class:'sub'},pz.titel),
+    h('div',{class:'final'},fmtMs(run.ms)),
+    h('p',{class:'sub'},'Spielzeit ohne Pause'+((run.wrong||0)>0?', inklusive '+run.wrong+' Fehlversuch'+(run.wrong===1?'':'en')+' (je 20 s)':'')),
+    h('div',{class:'ending'},h('div',{class:'lbl'},'Dein Titel'),h('h3',{class:'glow'},sp.t),h('p',{style:'margin:8px 0 0'},sp.x)),
+    h('div',{class:'box'},h('h2',{style:'color:var(--accent);margin-bottom:6px'},'Pflicht: Ergebnis einreichen'),
+      h('p',{style:'margin:8px 0 0'},'Dein Ergebnis zählt erst, wenn Du es im Formular abgeschickt hast. Der Code ist gegen Änderungen geschützt.'),
+      h('ol',{class:'steps'},h('li',{},FORM_URL?'Auf „Zum Formular“ tippen. Der Ergebniscode ist schon eingetragen.':'Den Ergebniscode unten kopieren und an Bartek schicken.'),h('li',{},'Mit Deinem IU-Konto (@'+DOMAIN+') anmelden.'),h('li',{},'Im Formular auf „Senden“ tippen.')),
+      FORM_URL?h('div',{class:'row',style:'margin-top:16px'},h('a',{class:'btn',href:formLink(code),target:'_blank',rel:'noopener'},'Zum Formular')):null,
+      h('details',{style:'margin-top:16px',open:!FORM_URL},h('summary',{class:'help',style:'cursor:pointer'},FORM_URL?'Formular lässt sich nicht öffnen? Code von Hand eintragen':'Ergebniscode'),
+        ta,h('div',{class:'row',style:'margin-top:10px'},cp))),
+    h('p',{class:'help',style:'margin-top:16px'},'Dieses Spiel kannst Du nur einmal spielen.'));
+}
+function viewPuzzle(){
+  var pz=PZ[S.me],run=getRun(S.me),me=PL[S.me];
+  S.started=!!(run&&run.startedAt);
+  if(!S.started){
+    return h('div',{class:'card'},h('h2',{},'Dein Rätsel'),
+      h('p',{class:'lead'},pz.typ),
+      h('p',{style:'margin:0'},'Dein Rätsel kannst Du nicht allein lösen. Du brauchst zwei Kolleg:innen: eine Person von Deinem eigenen Standort und eine von einem anderen Standort. Schreib oder ruf sie an und stelle ihnen die Fragen.'),
+      h('p',{style:'margin:12px 0 0'},'Wenn Du die Lösung hast, bist Du noch nicht fertig. Danach folgt eine Pause von 2 Stunden, und dann wartet ein anderer Standort mit zwei Fragen: eine zum Ort und eine dazu, wer von dort etwas Bestimmtes kann. Die Fragen richten sich an das ganze Team, nicht an eine einzelne Person. Erst mit beiden richtigen Antworten ist Dein Rätsel beendet.'),
+      h('div',{class:'tip'},'Die Zeit läuft, sobald Du auf „Rätsel starten“ tippst. Jeder Fehlversuch kostet 20 Sekunden. Die Zwangspause zählt nicht zur Spielzeit. Je schneller Du bist, desto schöner Dein Titel. Lies vorher Deine Rolle, denn andere fragen vielleicht auch Dich.'),
+      h('div',{class:'row',style:'margin-top:20px'},h('button',{type:'button',class:'btn',onclick:function(){
+        var cur=getRun(S.me);
+        if(!(cur&&cur.startedAt))saveRun(S.me,{pid:S.me,startedAt:Date.now(),wrong:0});
+        S.fb=null;render();window.scrollTo(0,0);
+      }},'Rätsel starten')));
+  }
+  if(run.ms!=null)return viewResult(run,pz,me);
+  var fbBox=S.fb?h('div',{class:'fb',role:'status'},S.fb):null;
+  if(run.s1&&Date.now()<run.s1+waitMs())return viewWait(run);
+  if(run.s1){
+    var tl=SQT[S.me],sq=SQ[tl],n=sq.ans.length,tid=SQP[S.me];
+    var cb=cellsBox(n,run.o1?'':(run.h2?sq.ans[0]:''));
+    cb.set(run.o1?sq.ans:S.d2.o);
+    var inO=h('input',{type:'text',id:'ans-o','aria-label':'Antwort auf Frage 1',autocomplete:'off',autocapitalize:'characters',maxlength:String(n),placeholder:n+' Buchstaben',value:run.o1?sq.ans:S.d2.o,disabled:!!run.o1,oninput:function(e){S.d2.o=e.target.value;cb.set(e.target.value)}});
+    var inN=h('input',{type:'text',id:'ans-n','aria-label':'Antwort auf Frage 2',autocomplete:'off',placeholder:'Name der Figur',value:run.o2?FIGS[tid]:S.d2.n,disabled:!!run.o2,oninput:function(e){S.d2.n=e.target.value}});
+    var form2=h('form',{onsubmit:function(e){
+      e.preventDefault();
+      if((!run.o1&&!inO.value.trim())||(!run.o2&&!inN.value.trim())){S.fb='Bitte beantworte beide Fragen.';render();return}
+      submit2(!!run.o1||norm(inO.value)===norm(sq.ans),!!run.o2||figOk(tid,inN.value));
+    }},
+      h('div',{class:'helper'},
+        h('p',{class:'lbl'},'Frage 1 an das Team in '+sq.ort+(run.o1?' (richtig)':'')),
+        h('p',{class:'q'},sq.q),cb.el,inO),
+      h('div',{class:'helper'},
+        h('p',{class:'lbl'},'Frage 2 an das Team in '+sq.ort+(run.o2?' (richtig)':'')),
+        h('p',{class:'q'},TRAIT[tid]),
+        h('p',{class:'help'},'Die Person wird nicht genannt. Gesucht ist der Name ihrer Figur aus der Rolle, nicht der echte Name.'),inN),
+      h('div',{class:'row',style:'margin-top:16px'},h('button',{type:'submit',class:'btn'},'Antworten prüfen')));
+    var c2=h('div',{class:'card'},
+      h('div',{class:'row',style:'justify-content:space-between'},h('span',{class:'badge'},'Schritt 2 von 2'),h('span',{class:'help'},'Fehlversuch: +20 s')),
+      h('h2',{style:'margin-top:10px'},'Jetzt ist ein Standort dran'),
+      h('div',{class:'timer',id:'timer','aria-label':'Laufende Zeit'},timerText(run)),
+      h('p',{style:'margin:0'},'Deine Lösung stimmt, aber Dein Rätsel ist noch nicht beendet. Die letzten zwei Fragen stellst Du dem Standort '+sq.ort+', nicht einer einzelnen Person. Stell sie in den Chat des Standorts oder ruf dort an. Wer am Standort antwortet, ist egal.'),
+      h('p',{class:'help'},WAIT[S.me].ende),
+      form2,fbBox);
+    startTick();
+    return c2;
+  }
+  var form;
+  if(pz.opts){
+    if(!S.qopts[S.me])S.qopts[S.me]=shuffle(pz.opts.map(function(t,i){return {t:t,ok:i===0}}));
+    form=h('div',{},h('div',{class:'opts'},S.qopts[S.me].map(function(o,i){
+      return h('button',{type:'button',class:'opt','aria-pressed':String(S.qsel===i),onclick:function(){S.qsel=i;S.fb=null;render()}},h('b',{},'ABCD'[i]),o.t);
+    })),h('div',{class:'row',style:'margin-top:16px'},h('button',{type:'button',class:'btn',disabled:S.qsel==null,onclick:function(){submit1(S.qopts[S.me][S.qsel].ok)}},'Antwort prüfen')));
+  }else{
+    var inp=h('input',{type:'text',id:'ans','aria-label':'Deine Lösung',autocomplete:'off',autocapitalize:'characters',placeholder:pz.ph});
+    form=h('form',{onsubmit:function(e){e.preventDefault();if(!inp.value.trim())return;submit1(norm(inp.value)===norm(pz.ans))}},
+      inp,h('div',{class:'row',style:'margin-top:16px'},h('button',{type:'submit',class:'btn'},'Lösung prüfen')));
+  }
+  var body=h('div',{class:'card'},
+    h('div',{class:'row',style:'justify-content:space-between'},h('span',{class:'badge'},pz.typ+' · Schritt 1 von 2'),h('span',{class:'help'},'Fehlversuch: +20 s')),
+    h('h2',{style:'margin-top:10px'},pz.titel),
+    h('div',{class:'timer',id:'timer','aria-label':'Laufende Zeit'},timerText(run)),
+    h('p',{style:'margin:0'},pz.story),
+    pz.helfer.map(function(x){return helperCard(x[0],x[1],me)}),
+    h('div',{class:'rule'},h('div',{class:'lbl',style:'margin-bottom:4px'},pz.opts?'Quizfrage':'Rechenweg'),pz.regel),
+    form,fbBox);
+  startTick();
+  return body;
+}
+function addWrong(){
+  var run=getRun(S.me);
+  saveRun(S.me,{wrong:(run.wrong||0)+1});
+  S.fb='Leider falsch. 20 Sekunden Zeitstrafe. Frag nach, ob Du die Hinweise richtig verstanden hast.';
+  S.qsel=null;render();
+}
+function submit1(ok){
+  var run=getRun(S.me);
+  if(!run||!run.startedAt||run.ms!=null||run.s1)return;
+  if(ok){saveRun(S.me,{s1:Date.now()});S.fb=null;S.qsel=null;render();window.scrollTo(0,0)}
+  else addWrong();
+}
+function submit2(a,b){
+  var run=getRun(S.me);
+  if(!run||!run.s1||run.ms!=null||Date.now()<run.s1+waitMs())return;
+  var ok1=!!run.o1||a,ok2=!!run.o2||b;
+  if(ok1&&ok2){
+    saveRun(S.me,{o1:true,o2:true,ms:activeMs(run),solvedAt:Date.now()});
+    S.fb=null;S.d2={o:'',n:''};render();confetti();return;
+  }
+  var patch={wrong:(run.wrong||0)+1};
+  if(ok1&&!run.o1)patch.o1=true;
+  if(ok2&&!run.o2)patch.o2=true;
+  if(!ok1)patch.h2=true;
+  saveRun(S.me,patch);
+  S.fb='Noch nicht ganz. 20 Sekunden Zeitstrafe. '+(ok1?'Frage 1 stimmt.':'Bei Frage 1 ist jetzt der erste Buchstabe aufgedeckt.')+(ok2?' Frage 2 stimmt.':'');
+  render();
+}
+
+/* ---------- Admin: Anmeldung, Passwörter, Testmodus, Auswertung ---------- */
+function viewAdminLogin(){
+  var inp=h('input',{type:'text',id:'admpw','aria-label':'Admin-Passwort',autocomplete:'off',autocapitalize:'characters',placeholder:'Admin-Passwort',style:'max-width:260px;text-transform:uppercase;letter-spacing:4px'});
+  return h('div',{class:'card adm'},h('h2',{},'Admin'),
+    h('p',{class:'lead'},'Nur für Bartek: Passwörter, Testmodus und Auswertung.'),
+    h('form',{onsubmit:function(e){
+      e.preventDefault();
+      if(admOk(inp.value)){S.adm='panel';S.admPw=letters(inp.value);S.pws=admData(inp.value);S.admErr=false;render()}
+      else{S.admErr=true;render()}
+    }},inp,S.admErr?h('div',{class:'fb',role:'alert'},'Das Admin-Passwort stimmt nicht.'):null,
+      h('div',{class:'row',style:'margin-top:16px'},h('button',{type:'submit',class:'btn'},'Anmelden'))));
+}
+function evaluate(text){
+  var toks=text.match(/WS1\.[A-Za-z0-9_-]+\.[a-z0-9]+/g)||[],seen={},rows=[];
+  toks.forEach(function(t){
+    var r=readCode(t);
+    if(!r||!r.ok||!r.p||!PL[r.p.p]||r.p.i!==GAME){rows.push({st:'ungültig',cls:'bad',name:'(Code verändert oder beschädigt)'});return}
+    var p=r.p,o={id:p.p,name:p.n,loc:LOC[p.l]||p.l,ms:p.t,wrong:p.w||0,fin:p.f};
+    if(p.k){o.st='Test';o.cls='dup'}
+    else if(seen[p.p]){o.st='doppelt';o.cls='dup'}
+    else{o.st='gültig';o.cls='ok';seen[p.p]=1}
+    rows.push(o);
+  });
+  var ok=rows.filter(function(r){return r.cls==='ok'}).sort(function(a,b){return a.ms-b.ms});
+  ok.forEach(function(r,i){var q=ok[i-1];r.rank=(q&&q.ms===r.ms)?q.rank:i+1;r.tie=(ok[i+1]&&ok[i+1].ms===r.ms)||(q&&q.ms===r.ms);r.sp=speedFor(r.ms).t;r.pt=ENDS[Math.min(r.rank,ENDS.length)-1][0]});
+  rows.sort(function(a,b){return (a.rank||999)-(b.rank||999)});
+  return rows;
+}
+function rowsToTsv(rows){
+  var head=['Platz','Name','Standort','Zeit (mm:ss)','Sekunden','Fehlversuche','Titel nach Tempo','Titel nach Platz','Status'];
+  return [head].concat(rows.map(function(r){return [r.rank||'',r.name,r.loc||'',r.ms!=null?fmtMs(r.ms):'',r.ms!=null?Math.round(r.ms/1000):'',r.wrong!=null?r.wrong:'',r.sp||'',r.pt||'',r.st]})).map(function(a){return a.join('\t')}).join('\n');
+}
+function viewAdmin(){
+  var pw=S.pws&&S.pws.pw?S.pws.pw:S.pws;
+  var rows=P.map(function(p){
+    var pass=pw&&pw[p.id];
+    var msg='Hallo '+p.name+', Dein Passwort für die Weihnachtsschnitzeljagd lautet: '+(pass||'?')+'. Das Spiel startet am '+fmtDate(START)+'. Wähle dort Deinen Namen und gib das Passwort ein.';
+    var b=h('button',{type:'button',class:'btn ghost',disabled:!pass,onclick:function(){copyText(msg,b,'Nachricht kopieren')}},'Nachricht kopieren');
+    return h('tr',{},h('td',{},p.name),h('td',{},LOC[p.loc]),h('td',{style:'font-weight:700;letter-spacing:3px'},pass||'–'),h('td',{},b));
+  });
+  var ta=h('textarea',{id:'ev-in',style:'min-height:110px',placeholder:'Spalte „Ergebniscode“ aus Excel kopieren und hier einfügen (eine Zeile pro Einreichung).'});
+  var out=h('div',{id:'ev-out'});
+  function draw(){
+    var r=S.rows;
+    if(!r){out.replaceChildren();return}
+    if(!r.length){out.replaceChildren(h('p',{class:'help',style:'margin-top:14px'},'Keine Codes gefunden.'));return}
+    var valid=r.filter(function(x){return x.cls==='ok'}).length;
+    var tb=h('table',{},h('thead',{},h('tr',{},['Platz','Name','Standort','Zeit','Fehler','Titel nach Tempo','Titel nach Platz','Status'].map(function(x){return h('th',{},x)}))),
+      h('tbody',{},r.map(function(x){
+        return h('tr',{class:x.cls==='bad'?'bad':x.cls==='dup'?'dup':(x.rank===1?'win':'')},
+          h('td',{class:'num'},x.rank?x.rank+(x.tie?' (Los)':''):'–'),h('td',{},x.name),h('td',{},x.loc||''),h('td',{class:'num'},x.ms!=null?fmtMs(x.ms):''),h('td',{class:'num'},x.wrong!=null?x.wrong:''),h('td',{},x.sp||''),h('td',{},x.pt||''),h('td',{},x.st));
+      })));
+    var cp=h('button',{type:'button',class:'btn ghost',onclick:function(){copyText(rowsToTsv(r),cp,'Tabelle für Excel kopieren')}},'Tabelle für Excel kopieren');
+    out.replaceChildren(h('p',{class:'help',style:'margin-top:14px'},r.length+' Einreichungen, '+valid+' gültig. Rang 1 gewinnt. Bei gleicher Zeit entscheidet das Los.'),
+      h('div',{class:'tblwrap'},tb),h('div',{class:'row',style:'margin-top:14px'},cp));
+  }
+  draw();
+  return h('div',{},
+    h('div',{class:'card adm'},h('h2',{},'Admin'),
+      h('p',{class:'lead'},'Nur für Bartek.'),
+      h('h3',{},'Testmodus (nur auf diesem Gerät)'),
+      h('p',{class:'help',style:'margin-top:6px'},'Im Testmodus startet das Spiel sofort, die Zwangspause dauert 1 Minute und Ergebnisse werden in der Auswertung als „Test“ markiert.'),
+      h('div',{class:'row',style:'margin-top:12px'},
+        h('button',{type:'button',class:'btn ghost',onclick:function(){S.test=!S.test;lsSet('wsj3-test',S.test);render()}},S.test?'Testmodus ist AN, ausschalten':'Testmodus ist AUS, einschalten'),
+        h('button',{type:'button',class:'btn ghost',onclick:function(){P.forEach(function(p){try{localStorage.removeItem(rkey(p.id))}catch(e){}});S.fb=null;S.d2={o:'',n:''};S.qopts={};render()}},'Spielstände auf diesem Gerät löschen'))),
+    h('div',{class:'card adm'},h('h3',{},'Passwörter'),
+      pw?null:h('p',{class:'help',style:'margin-top:6px'},'Passwörter konnten nicht gelesen werden.'),
+      h('div',{class:'tblwrap'},h('table',{},h('thead',{},h('tr',{},['Name','Standort','Passwort',''].map(function(x){return h('th',{},x)}))),h('tbody',{},rows))),
+      S.copied?h('div',{style:'margin-top:14px'},h('p',{class:'help'},'Kopieren hat nicht geklappt. Markiere den Text und kopiere ihn von Hand:'),h('textarea',{readOnly:true,onfocus:function(e){e.target.select()}},S.copied)):null),
+    h('div',{class:'card adm'},h('h2',{},'Auswertung'),
+      h('p',{class:'lead'},'In Forms unter „Antworten“ → „In Excel öffnen“ siehst Du alle Einreichungen. Kopiere die Spalte „Ergebniscode“ hierher. Veränderte Codes werden als „ungültig“ markiert, mehrfach eingereichte Ergebnisse einer Person als „doppelt“ (es zählt die erste Zeile).'),
+      ta,h('div',{class:'row',style:'margin-top:12px'},h('button',{type:'button',class:'btn',onclick:function(){S.rows=evaluate(ta.value);draw()}},'Auswerten')),out),
+    h('div',{class:'card adm'},h('h3',{},'Forms einrichten'),
+      h('ol',{class:'steps'},
+        h('li',{},'In Forms „Neues Formular“, Titel: „Weihnachtsschnitzeljagd: Jetzt Dein Ergebnis absenden“.'),
+        h('li',{},'Eine Frage vom Typ „Text“ mit „Lange Antwort“ und „Erforderlich“: „Sende den Code ab, ohne ihn vorher zu verändern“.'),
+        h('li',{},'Bei „…“ oben rechts „Vorab ausgefüllte URL abrufen“, Vorabausfüllung aktivieren und als Antwort das Wort CODE eintragen.'),
+        h('li',{},'In den Einstellungen „Nur Personen in meiner Organisation können antworten“ und „Eine Antwort pro Person“ einstellen.'),
+        h('li',{},'Den vorab ausgefüllten Link an Claude schicken, der ihn in das Spiel einträgt.'))));
+}
+
+/* ---------- Anzeige ---------- */
+function confetti(){
+  var it=['🎄','⭐','🎁','✨','🌟','❄️'];
+  for(var i=0;i<30;i++)(function(i){setTimeout(function(){
+    var c=h('div',{class:'confetti'},it[Math.floor(Math.random()*it.length)]);
+    c.style.left=Math.random()*100+'vw';c.style.fontSize=(1+Math.random())+'rem';
+    document.body.appendChild(c);setTimeout(function(){c.remove()},3000);
+  },i*50)})(i);
+}
+function render(){
+  clearInterval(S.tick);S.tick=null;
+  S.gated=isGated();
+  var kids=[head()];
+  if(S.adm==='login')kids.push(viewAdminLogin());
+  else if(S.adm==='panel')kids.push(viewAdmin());
+  else if(S.me&&S.gated){
+    kids.push(h('div',{class:'who'},h('span',{},'Angemeldet als ',h('b',{},PL[S.me].name),' · '+LOC[PL[S.me].loc]),
+      h('button',{type:'button',class:'btn ghost',onclick:function(){S.me=null;lsSet('wsj3-me',null);S.tab='start';render()}},'Name wechseln')));
+    kids.push(viewLoading());
+    S.tick=setInterval(function(){
+      if(!isGated()){S.tab='rolle';render();return}
+      var c=document.getElementById('count');if(c)c.replaceWith(countBox());
+    },1000);
+  }else{
+    if(!S.me)S.tab='start';
+    if(S.me)kids.push(tabsBar());
+    if(!S.me&&S.pend)kids.push(viewPw());
+    else if(!S.me)kids.push(viewStart());
+    else if(S.tab==='rolle')kids.push(viewRole());
+    else kids.push(viewPuzzle());
+  }
+  kids.push(footer());
+  app.replaceChildren.apply(app,kids);
+  if(S.pend&&!S.me){var pi=document.getElementById('pw');if(pi)pi.focus()}
+}
+/* Schnee */
+(function(){
+  var sn=document.getElementById('snow');
+  for(var i=0;i<26;i++){
+    var f=document.createElement('i');
+    f.style.left=Math.random()*100+'vw';
+    f.style.animationDuration=(9+Math.random()*10)+'s';
+    f.style.animationDelay=(-Math.random()*14)+'s';
+    var s=3+Math.random()*5;f.style.width=f.style.height=s+'px';
+    sn.appendChild(f);
+  }
+})();
+render();
+})();
+
+</script>
+</body>
+</html>
